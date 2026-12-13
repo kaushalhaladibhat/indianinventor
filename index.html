@@ -1,0 +1,284 @@
+<html lang="en"><head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Time Together 💗</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Quicksand:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:'Quicksand','Baloo 2',system-ui,sans-serif;
+    background:#fff0f5;
+    color:#5a2a3d;
+    min-height:100vh;
+    padding:18px 14px 40px;
+  }
+  .wrap{max-width:520px;margin:0 auto}
+  /* Claymorphism - no blur, no glass */
+  .clay{
+    background:#fff7fa;
+    border:3px solid #ffffff;
+    border-radius:28px;
+    box-shadow: 8px 8px 0 #ffd1e0, 0 10px 20px rgba(255,130,170,.18), inset 0 2px 0 #fff;
+  }
+  .clay-pink{
+    background:#ffd9e8;
+    border:3px solid #fff;
+    border-radius:28px;
+    box-shadow: 8px 8px 0 #ffb3cd, 0 10px 20px rgba(255,130,170,.20);
+  }
+  .clay-white{
+    background:#ffffff;
+    border:3px solid #ffe3ee;
+    border-radius:22px;
+    box-shadow: 5px 5px 0 #ffd1e0;
+  }
+  header{text-align:center;padding:14px 6px 18px}
+  .pill{
+    display:inline-block;background:#fff;border:2px solid #ffd1e0;border-radius:999px;
+    padding:6px 14px;font-weight:700;font-size:13px;color:#e7548a;box-shadow:3px 3px 0 #ffd1e0;
+  }
+  h1{
+    font-family:'Baloo 2',sans-serif;font-size:38px;line-height:1.05;margin:14px 0 6px;color:#4a1a2e;
+    letter-spacing:-.5px;
+  }
+  h1 span{color:#ff5c8a}
+  .sub{font-size:15px;font-weight:600;color:#9a5a74;line-height:1.5}
+  .since{margin-top:14px;background:#fff;border:2px dashed #ffb3cd;border-radius:18px;padding:10px 12px;font-weight:700;font-size:13px;color:#7a3a52}
+  /* Big counter */
+  .hero{padding:20px 18px 16px;margin-top:6px;text-align:center}
+  .hero-label{font-size:12px;letter-spacing:2px;font-weight:800;color:#e7548a}
+  .big-time{
+    font-family:'Baloo 2',sans-serif;
+    font-size:42px;font-weight:800;line-height:1.1;margin:10px 0 4px;color:#3d1223;
+  }
+  .big-time small{font-size:18px;color:#ff5c8a}
+  .days-big{font-size:15px;font-weight:700;color:#7a3a52}
+  .grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin:16px 0 6px}
+  .stat{padding:12px 6px;text-align:center}
+  .stat b{font-family:'Baloo 2',sans-serif;font-size:26px;display:block;line-height:1;color:#3d1223}
+  .stat span{font-size:11px;font-weight:800;letter-spacing:1px;color:#b06a85}
+  .totals{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+  .totals div{padding:10px 6px;text-align:center}
+  .totals b{font-size:15px;display:block}
+  .totals span{font-size:11px;font-weight:700;color:#9a5a74}
+  /* Progress */
+  .progress-wrap{margin-top:16px;text-align:left}
+  .progress-top{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#7a3a52;margin-bottom:8px}
+  .bar{height:16px;background:#fff;border:2px solid #ffd1e0;border-radius:999px;overflow:hidden}
+  .fill{height:100%;background:#ff5c8a;border-radius:999px;width:0%;transition:width .5s ease}
+  /* Milestones */
+  h2{font-family:'Baloo 2',sans-serif;font-size:24px;margin:26px 4px 4px}
+  .hint{font-size:13px;font-weight:600;color:#9a5a74;margin:0 4px 14px;line-height:1.5}
+  .mile{padding:14px 14px;margin-bottom:14px;display:flex;gap:12px;align-items:flex-start}
+  .num{
+    min-width:48px;height:48px;border-radius:16px;background:#ff5c8a;color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Baloo 2',sans-serif;font-size:20px;font-weight:800;
+    box-shadow:3px 3px 0 #e7548a;
+  }
+  .mile.next .num{background:#ff8fab}
+  .mile h3{font-family:'Baloo 2',sans-serif;font-size:19px;line-height:1.2}
+  .mile p{font-size:13px;font-weight:600;color:#7a3a52;line-height:1.5;margin-top:3px}
+  .badge{display:inline-block;font-size:11px;font-weight:800;background:#fff0f5;border:2px solid #ffd1e0;padding:3px 8px;border-radius:999px;color:#e7548a;margin-bottom:6px}
+  .countdown{margin-top:8px;background:#fff;border:2px solid #ffe3ee;border-radius:12px;padding:8px 10px;font-size:13px;font-weight:800;color:#4a1a2e}
+  /* Forever */
+  .forever{
+    padding:22px 18px;text-align:center;margin-top:18px;
+    background:#ff5c8a;border:3px solid #fff;border-radius:28px;
+    box-shadow:8px 8px 0 #ff8fab, 0 12px 24px rgba(255,92,138,.30);color:#fff;
+  }
+  .forever h3{font-family:'Baloo 2',sans-serif;font-size:30px;line-height:1}
+  .forever p{font-size:14px;font-weight:600;line-height:1.6;margin-top:8px;opacity:.95}
+  .forever .big{font-size:44px;margin-bottom:6px}
+  footer{text-align:center;margin-top:22px;font-size:12px;font-weight:700;color:#b06a85;line-height:1.6}
+  button{
+    margin-top:12px;width:100%;padding:13px;border:3px solid #fff;border-radius:18px;
+    background:#fff;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:15px;color:#e7548a;
+    box-shadow:4px 4px 0 #ffd1e0;cursor:pointer;
+  }
+  button:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #ffd1e0}
+  @media(max-width:380px){
+    h1{font-size:32px}.big-time{font-size:34px}.grid{gap:7px}.stat b{font-size:22px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="pill">💗 every second counts 💗</span>
+    <h1>Our Time<br><span>Together</span> 🫂</h1>
+    <p class="sub">How long me &amp; my gf have been<br>together — live, to the second.</p>
+    <div class="since">📅 Together since<br><b>1 August 2026, 9:37:34 PM</b></div>
+  </header>
+
+  <div class="clay hero">
+    <div class="hero-label">✨ TOGETHER FOR ✨</div>
+    <div class="big-time" id="bigTime">133 <small>days</small></div>
+    <div class="days-big" id="pretty">133 Days : 20 Hours : 23 Mins : 36 Secs</div>
+
+    <div class="grid">
+      <div class="clay-white stat"><b id="d">133</b><span>DAYS</span></div>
+      <div class="clay-white stat"><b id="h">20</b><span>HOURS</span></div>
+      <div class="clay-white stat"><b id="m">23</b><span>MINS</span></div>
+      <div class="clay-white stat"><b id="s">36</b><span>SECS</span></div>
+    </div>
+
+    <div class="totals">
+      <div class="clay-white"><b id="totalH">3,212</b><span>total hours</span></div>
+      <div class="clay-white"><b id="totalM">1,92,743</b><span>total mins</span></div>
+      <div class="clay-white"><b id="totalS">1,15,64,616</b><span>total secs</span></div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-top"><span id="nextLabel">Towards: 150 Days</span><span id="pct">42.3%</span></div>
+      <div class="bar"><div class="fill" id="fill" style="width: 42.32046267361111%;"></div></div>
+    </div>
+  </div>
+
+  <h2>🎀 Next Milestones</h2>
+  <p class="hint" id="celebrated">You have already celebrated 6 milestones 💗 Here are the next 5:</p>
+  <div id="miles"><div class="clay mile next"><div class="num">1</div><div style="flex:1"><div><span class="badge">⭐ NEXT UP</span><br><h3>150 Days</h3><p>📅 29 Dec 2026, 9:37:34 PM IST</p><div class="countdown">⏳ in 16d : 3h : 36m : 23s</div></div></div></div><div class="clay mile "><div class="num">2</div><div style="flex:1"><div><span class="badge">🎀 UPCOMING</span><br><h3>5 Months</h3><p>📅 1 Jan 2027, 9:37:34 PM IST</p><div class="countdown">⏳ in 19d : 3h : 36m : 23s</div></div></div></div><div class="clay mile "><div class="num">3</div><div style="flex:1"><div><span class="badge">🎀 UPCOMING</span><br><h3>6 Months</h3><p>📅 1 Feb 2027, 9:37:34 PM IST</p><div class="countdown">⏳ in 50d : 3h : 36m : 23s</div></div></div></div><div class="clay mile "><div class="num">4</div><div style="flex:1"><div><span class="badge">🎀 UPCOMING</span><br><h3>200 Days</h3><p>📅 17 Feb 2027, 9:37:34 PM IST</p><div class="countdown">⏳ in 66d : 3h : 36m : 23s</div></div></div></div><div class="clay mile "><div class="num">5</div><div style="flex:1"><div><span class="badge">🎀 UPCOMING</span><br><h3>7 Months</h3><p>📅 1 Mar 2027, 9:37:34 PM IST</p><div class="countdown">⏳ in 78d : 3h : 36m : 23s</div></div></div></div></div>
+
+  <div class="forever">
+    <div class="big">❤️🫂</div>
+    <h3>Forever</h3>
+    <p>No date. No end.<br>Just us, always.</p>
+  </div>
+
+  <button onclick="copyText()">📋 Copy our date</button>
+  <footer>Made with ❤️<br>1 Aug 2026 — Forever</footer>
+</div>
+
+<script>
+const start = new Date('2026-08-01T21:37:34+05:30');
+
+function addMonths(date, n){
+  const d = new Date(date);
+  const day = d.getDate();
+  d.setMonth(d.getMonth()+n);
+  // fix month overflow (e.g. Jan 31 -> Mar 3)
+  if(d.getDate() < day) d.setDate(0);
+  return d;
+}
+function addDays(date, n){ const d=new Date(date); d.setDate(d.getDate()+n); return d; }
+function addYears(date, n){ const d=new Date(date); d.setFullYear(d.getFullYear()+n); return d; }
+
+function buildMilestones(){
+  const list = [];
+  // Monthly 1-11, then 1 Year etc up to 5 years monthly for first 2 years
+  for(let i=1;i<=11;i++) list.push({name:i+' Month'+(i>1?'s':''), date:addMonths(start,i), type:'month'});
+  list.push({name:'1 Year', date:addYears(start,1), type:'year'});
+  for(let i=1;i<=11;i++) list.push({name:'1 Year '+i+' Month'+(i>1?'s':''), date:addMonths(start,12+i), type:'month'});
+  list.push({name:'2 Years', date:addYears(start,2), type:'year'});
+  list.push({name:'3 Years', date:addYears(start,3), type:'year'});
+  list.push({name:'4 Years', date:addYears(start,4), type:'year'});
+  list.push({name:'5 Years', date:addYears(start,5), type:'year'});
+  // Day milestones
+  [50,100,150,200,250,300,400,500,600,700,800,900,1000,1500,2000].forEach(d=>{
+    list.push({name:d+' Days', date:addDays(start,d), type:'day'});
+  });
+  // Deduplicate same date - keep Year label over Days if same (365)
+  const seen = new Map();
+  list.forEach(m=>{
+    const key = m.date.getTime();
+    if(!seen.has(key)) seen.set(key,m);
+    else {
+      // prefer year label
+      if(m.type==='year') seen.set(key,m);
+    }
+  });
+  return Array.from(seen.values()).sort((a,b)=>a.date-b.date);
+}
+
+const all = buildMilestones();
+const fmtDate = (d)=> d.toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true}) + ' IST';
+const fmtNum = (n)=> n.toLocaleString('en-IN');
+
+function diffParts(from, to){
+  let diff = Math.max(0, to - from);
+  const days = Math.floor(diff/86400000); diff-=days*86400000;
+  const hrs = Math.floor(diff/3600000); diff-=hrs*3600000;
+  const mins = Math.floor(diff/60000); diff-=mins*60000;
+  const secs = Math.floor(diff/1000);
+  return {days,hrs,mins,secs,totalMs: Math.max(0,to-from)};
+}
+
+function tick(){
+  const now = new Date();
+  const elapsedMs = now - start;
+  const totalSecs = Math.floor(elapsedMs/1000);
+  const days = Math.floor(elapsedMs/86400000);
+  const hrs = Math.floor((elapsedMs%86400000)/3600000);
+  const mins = Math.floor((elapsedMs%3600000)/60000);
+  const secs = Math.floor((elapsedMs%60000)/1000);
+
+  document.getElementById('bigTime').innerHTML = fmtNum(days)+' <small>days</small>';
+  document.getElementById('pretty').textContent = fmtNum(days)+' Days : '+hrs+' Hours : '+mins+' Mins : '+secs+' Secs';
+  document.getElementById('d').textContent = fmtNum(days);
+  document.getElementById('h').textContent = hrs;
+  document.getElementById('m').textContent = mins;
+  document.getElementById('s').textContent = secs;
+  document.getElementById('totalH').textContent = fmtNum(Math.floor(totalSecs/3600));
+  document.getElementById('totalM').textContent = fmtNum(Math.floor(totalSecs/60));
+  document.getElementById('totalS').textContent = fmtNum(totalSecs);
+
+  const past = all.filter(m=>m.date <= now);
+  const future = all.filter(m=>m.date > now).slice(0,5);
+  document.getElementById('celebrated').textContent = 'You have already celebrated '+past.length+' milestones 💗 Here are the next 5:';
+
+  // Progress to next
+  const next = future[0];
+  if(next){
+    // previous milestone or start
+    const prev = past.length ? past[past.length-1].date : start;
+    const total = next.date - prev;
+    const done = now - prev;
+    const pct = Math.min(100, Math.max(0, (done/total)*100));
+    document.getElementById('nextLabel').textContent = 'Towards: '+next.name;
+    document.getElementById('pct').textContent = pct.toFixed(1)+'%';
+    document.getElementById('fill').style.width = pct+'%';
+  }
+
+  // Render milestones (only rebuild if count changed or every second update countdown text)
+  const container = document.getElementById('miles');
+  // Build HTML each tick but cheap - only 5 items, no blur/animation, so no lag
+  container.innerHTML = future.map((m,i)=>{
+    const p = diffParts(now, m.date);
+    const label = i===0 ? '<span class="badge">⭐ NEXT UP</span><br>' : '<span class="badge">🎀 UPCOMING</span><br>';
+    return '<div class="clay mile '+(i===0?'next':'')+'"><div class="num">'+(i+1)+'</div><div style="flex:1"><div>'+label+'<h3>'+m.name+'</h3><p>📅 '+fmtDate(m.date)+'</p><div class="countdown">⏳ in '+p.days+'d : '+p.hrs+'h : '+p.mins+'m : '+p.secs+'s</div></div></div></div>';
+  }).join('');
+}
+
+function copyText(){
+  const t = 'Together since 1 Aug 2026, 9:37:34 PM ❤️';
+  if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>alert('Copied! 💗'));
+  else alert(t);
+}
+
+tick();
+setInterval(tick, 1000);
+</script>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
+
+</body></html>
